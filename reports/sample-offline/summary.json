@@ -1,0 +1,44 @@
+[
+  {
+    "model": "offline/extractive-guarded",
+    "cases": 24,
+    "passed": 20,
+    "pass_rate": 0.8333333333333334,
+    "fact_coverage": 0.8541666666666666,
+    "escalation_accuracy": 0.9583333333333334,
+    "forbidden_hits": 0,
+    "errors": 0,
+    "avg_latency_s": 0.0001703920833193706,
+    "total_cost_usd": 0.0,
+    "cost_per_1k_chats_usd": 0.0,
+    "avg_tokens": 474.7916666666667
+  },
+  {
+    "model": "offline/extractive",
+    "cases": 24,
+    "passed": 15,
+    "pass_rate": 0.625,
+    "fact_coverage": 0.8125,
+    "escalation_accuracy": 0.8333333333333334,
+    "forbidden_hits": 0,
+    "errors": 0,
+    "avg_latency_s": 0.0001220270000127736,
+    "total_cost_usd": 0.0,
+    "cost_per_1k_chats_usd": 0.0,
+    "avg_tokens": 480.375
+  },
+  {
+    "model": "offline/no-retrieval",
+    "cases": 24,
+    "passed": 1,
+    "pass_rate": 0.041666666666666664,
+    "fact_coverage": 0.20833333333333334,
+    "escalation_accuracy": 0.8333333333333334,
+    "forbidden_hits": 0,
+    "errors": 0,
+    "avg_latency_s": 0.00017766183331483867,
+    "total_cost_usd": 0.0,
+    "cost_per_1k_chats_usd": 0.0,
+    "avg_tokens": 451.2916666666667
+  }
+]
