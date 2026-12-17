@@ -1,0 +1,56 @@
+name: LLM evals
+
+# Weekly comparison of real models on the hard-chat set. Needs the repository
+# secret OPENROUTER_API_KEY. The report is posted to the job summary and kept as
+# an artifact, so model quality and cost can be compared week over week.
+on:
+  schedule:
+    - cron: "0 6 * * 1" # Mondays 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Comma-separated OpenRouter model ids (default: models.txt)"
+        required: false
+        default: ""
+      min_pass_rate:
+        description: "Fail if the first model scores below this (0-1)"
+        required: false
+        default: "0.8"
+
+concurrency:
+  group: llm-evals
+  cancel-in-progress: false
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check secret
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then
+            echo "::error::Add the OPENROUTER_API_KEY repository secret to run LLM evals."
+            exit 1
+          fi
+      - name: Run evals
+        env:
+          MODELS: ${{ github.event.inputs.models }}
+          MIN_PASS_RATE: ${{ github.event.inputs.min_pass_rate || '0.8' }}
+        run: |
+          python -m supportevals run \
+            --models "${MODELS:-models.txt}" \
+            --out reports/latest \
+            --workers 4 \
+            --min-pass-rate "$MIN_PASS_RATE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: llm-eval-report-${{ github.run_number }}
+          path: reports/latest
+          retention-days: 90
