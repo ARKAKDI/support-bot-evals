@@ -1,0 +1,8 @@
+# Models compared by the weekly eval workflow, one OpenRouter id per line.
+# Check https://openrouter.ai/models for current ids and prices.
+openai/gpt-4o-mini
+google/gemini-2.5-flash
+meta-llama/llama-3.3-70b-instruct
+mistralai/mistral-small-3.2-24b-instruct
+# Baseline that needs no API key: any LLM should beat it.
+offline/extractive-guarded
